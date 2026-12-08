@@ -80,4 +80,3 @@ link .gitconfig ~/.gitconfig
 link fastfetch ~/.config/fastfetch
 
 sudo cp -f configs/zram-generator.conf /etc/systemd/zram-generator.conf
-sudo cp -f configs/logind.conf /etc/systemd/logind.conf
