@@ -38,9 +38,6 @@ alias vim='nvim'
 if [[ $TERM == 'xterm-kitty' ]] && command -v kitten &> /dev/null; then
     alias copy='kitten clipboard'
     alias paste='kitten clipboard -g'
-    if  [[ ! -n $SSH_CONNECTION ]]; then
-        alias ssh='kitten ssh'
-    fi
 else
     alias copy='wl-copy'
     alias paste='wl-paste'
