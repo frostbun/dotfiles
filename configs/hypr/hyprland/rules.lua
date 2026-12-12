@@ -28,6 +28,20 @@ hl.window_rule({
 
 hl.window_rule({
     match = {
+        class = "scrcpy",
+    },
+    float = true,
+})
+
+hl.window_rule({
+    match = {
+        class = "Emulator",
+    },
+    float = true,
+})
+
+hl.window_rule({
+    match = {
         class = "org.fcitx.fcitx5-config-qt",
     },
     float = true,
