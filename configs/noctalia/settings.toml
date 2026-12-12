@@ -54,7 +54,7 @@ sync_all_monitors = true
 enabled = false
 
 [idle]
-behavior_order = [ "lock", "screen-off", "suspend" ]
+behavior_order = [ "lock", "screen-off", "lock_and_suspend" ]
 pre_action_fade_seconds = 30
 
 [idle.behavior.lock]
@@ -68,10 +68,9 @@ enabled = true
 locked_timeout = 30
 timeout = 330
 
-[idle.behavior.suspend]
-action = "suspend"
-enabled = true
-lock_before_suspend = true
+[idle.behavior.lock_and_suspend]
+action = "lock_and_suspend"
+enabled = false
 timeout = 600
 
 [location]
