@@ -2,6 +2,7 @@ zsh
 man-db
 curl
 wget
+rsync
 lazygit
 neovim
 parallel

@@ -1,9 +1,7 @@
-nmap
 google-chrome
 vesktop
 kitty
 cava
-cloudflared
 tailscale
 rustdesk-bin
 libreoffice-still
