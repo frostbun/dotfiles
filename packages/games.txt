@@ -1,4 +1,5 @@
 steam
 lutris
 wine
+wine-mono
 winetricks
