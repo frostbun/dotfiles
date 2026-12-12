@@ -6,7 +6,6 @@ cava
 cloudflared
 tailscale
 rustdesk-bin
-speedtest-cli
 libreoffice-still
 noto-fonts
 noto-fonts-cjk
@@ -17,9 +16,6 @@ fcitx5-lotus-bin
 transmission-qt
 vlc
 vlc-plugin-ffmpeg
-gimp
-darktable
-audacity
 gparted
 xorg-xhost
 xdg-terminal-exec
