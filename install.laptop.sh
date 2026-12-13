@@ -6,6 +6,7 @@ source ./common.sh
 echo "Installing laptop packages..."
 install < packages/laptop.txt
 
+
 echo "Enabling laptop services..."
 sudo systemctl enable --now tlp.service
 

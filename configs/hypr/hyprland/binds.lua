@@ -30,8 +30,8 @@ hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("xdg-terminal-exec herdr"))
 hl.bind("SUPER + T", hl.dsp.exec_cmd("google-chrome-stable --profile-directory='Default'"))
 
 
-hl.bind("SUPER + A", hl.dsp.exec_cmd("pidof hyprpicker || hyprpicker --render-inactive --autocopy"))
-hl.bind("SUPER + S", hl.dsp.exec_cmd("pidof hyprpicker || hyprshot --mode=active --mode=window --output-folder=$HOME/Pictures/Screenshots"))
+hl.bind("SUPER + A", hl.dsp.exec_cmd("noctalia msg color-pick"))
+hl.bind("SUPER + S", hl.dsp.exec_cmd("noctalia msg screenshot-window"))
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 hl.bind("Print", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
 hl.bind("SUPER + D", hl.dsp.exec_cmd("noctalia msg panel-open launcher /win"))

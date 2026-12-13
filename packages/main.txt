@@ -19,4 +19,14 @@ gparted
 xorg-xhost
 xdg-terminal-exec
 zed
-nautilus-open-any-terminal
+wl-clipboard
+nautilus
+sushi
+loupe
+ddcutil
+playerctl
+hyprland
+uwsm
+xdg-desktop-portal-hyprland
+noctalia
+noctalia-greeter
