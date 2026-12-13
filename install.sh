@@ -71,18 +71,6 @@ fi
 
 
 if prompt "Update firmware"; then
-    install fwupd
-
-    sudo cp -f configs/fwupd.conf /etc/fwupd/fwupd.conf
-
-    if [ -f /etc/kernel/secure-boot-private-key.pem ] && [ ! -f /usr/lib/fwupd/efi/fwupdx64.efi.signed ]; then
-        sudo /usr/lib/systemd/systemd-sbsign sign \
-            --private-key /etc/kernel/secure-boot-private-key.pem \
-            --certificate /etc/kernel/secure-boot-certificate.pem \
-            --output /usr/lib/fwupd/efi/fwupdx64.efi.signed \
-            /usr/lib/fwupd/efi/fwupdx64.efi
-    fi
-
     fwupdmgr refresh
     fwupdmgr update
 fi

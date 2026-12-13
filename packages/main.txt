@@ -14,6 +14,7 @@ fcitx5-lotus-bin
 transmission-qt
 vlc
 vlc-plugin-ffmpeg
+fwupd
 gparted
 xorg-xhost
 xdg-terminal-exec
