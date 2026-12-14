@@ -48,7 +48,6 @@ scroll_up = "workspace-switch prev"
 
 [brightness]
 enable_ddcutil = true
-sync_all_monitors = true
 
 [desktop_widgets]
 enabled = false
