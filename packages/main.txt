@@ -5,6 +5,7 @@ cava
 tailscale
 rustdesk-bin
 libreoffice-still
+ttf-jetbrains-mono-nerd
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
@@ -23,6 +24,8 @@ wl-clipboard
 nautilus
 sushi
 loupe
+decibels
+totem
 ddcutil
 playerctl
 hyprland

@@ -19,7 +19,6 @@ ffmpeg
 fastfetch
 fd
 openssh
-ttf-jetbrains-mono-nerd
 cmake
 meson
 cpio
