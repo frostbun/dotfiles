@@ -119,6 +119,7 @@ builtin = "Tokyo-Night"
 builtin_ids = ["alacritty", "btop", "cava", "hyprland", "kitty"]
 community_ids = [
     "bat",
+    "chromium-based",
     "discord",
     "fastfetch",
     "fzf",
