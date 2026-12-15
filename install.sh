@@ -35,6 +35,10 @@ link noctalia ~/.config/noctalia
 [ ! -d $dotfiles/configs/hypr/hyprland/custom ] && mkdir -p $dotfiles/configs/hypr/hyprland/custom
 [ ! -f $dotfiles/configs/hypr/hyprland/custom/custom.lua ] && touch $dotfiles/configs/hypr/hyprland/custom/custom.lua
 
+dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/terminal "'custom'"
+dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/custom-local-command "'xdg-terminal-exec'"
+dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/custom-remote-command "'xdg-terminal-exec %s'"
+
 sudo cp -f configs/greetd.toml /etc/greetd/config.toml
 
 

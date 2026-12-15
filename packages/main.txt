@@ -22,6 +22,8 @@ xdg-terminal-exec
 zed
 wl-clipboard
 nautilus
+nautilus-open-any-terminal
+nautilus-open-in-ide
 sushi
 loupe
 decibels

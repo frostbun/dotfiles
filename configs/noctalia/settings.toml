@@ -2,6 +2,7 @@
 ui_scale = 1.25
 
 [audio]
+colorize_icons = true
 enable_overdrive = true
 
 [bar.default]
@@ -73,6 +74,7 @@ blurred_desktop = true
 transition = []
 
 [notification]
+colorize_icons = true
 position = "top_center"
 
 [osd]
@@ -91,12 +93,14 @@ enabled = ["noctalia/kaomoji", "noctalia/wallhaven"]
 
 [shell]
 polkit_agent = true
+polkit_colorize_icons = true
 
 [shell.greeter_sync]
 auto_sync = true
 
 [shell.launcher]
 categories = false
+colorize_icons = true
 
 [shell.panel]
 open_near_click_control_center = true
@@ -112,11 +116,24 @@ annotate = true
 directory = "/home/frostbun/Pictures/Screenshots"
 skip_annotate_on_copy_save = true
 
+[shell.window_switcher]
+colorize_icons = true
+
 [theme]
 builtin = "Tokyo-Night"
 
 [theme.templates]
-builtin_ids = ["alacritty", "btop", "cava", "hyprland", "kitty"]
+builtin_ids = [
+    "alacritty",
+    "btop",
+    "cava",
+    "gtk3",
+    "gtk4",
+    "hyprland",
+    "kcolorscheme",
+    "kitty",
+    "qt",
+]
 community_ids = [
     "bat",
     "chromium-based",
