@@ -7,14 +7,7 @@ enable_overdrive = true
 [bar.default]
 border = "primary"
 border_width = 2
-center = [
-    "media",
-    "spacer",
-    "clock",
-    "notifications",
-    "spacer",
-    "audio_visualizer",
-]
+center = ["clock", "notifications"]
 concave_edge_corners = false
 end = ["group:g1", "group:g2", "group:g3", "session"]
 font_family = "JetBrainsMono Nerd Font"
