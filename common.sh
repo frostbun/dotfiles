@@ -24,6 +24,6 @@ link() {
 
 
 copy() {
-    rm -rf $2
+    sudo rm -rf $2
     sudo cp $dotfiles/configs/$1 $2
 }
