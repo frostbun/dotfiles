@@ -1,13 +1,4 @@
-# quote() {
-#     case $((RANDOM % 3)) in
-#         0) figlet "$(whoami)" | lolcat ;;
-#         1) cowsay -f $(ls /usr/share/cowsay/cows | shuf -n1 --random-source=/dev/urandom) "$(fortune -s)" | lolcat ;;
-#         2) cowthink -f $(ls /usr/share/cowsay/cows | shuf -n1 --random-source=/dev/urandom) "$(fortune -s)" | lolcat ;;
-#     esac
-# }
-
 [[ -z $OMPCODE ]] && fastfetch 2>/dev/null
-# quote 2>/dev/null
 
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
     source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
@@ -42,5 +33,7 @@ else
     alias copy='wl-copy'
     alias paste='wl-paste'
 fi
+
+export PATH="$HOME/.dotnet/tools:$HOME/.cargo/bin:$HOME/.cache/.bun/bin:$HOME/.local/bin:$PATH"
 
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

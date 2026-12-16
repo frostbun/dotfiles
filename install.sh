@@ -3,77 +3,107 @@
 source ./common.sh
 
 
-./install.arch.sh
+echo "Configuring system..."
+copy pacman.conf /etc/pacman.conf
+copy makepkg.conf /etc/makepkg.conf
+copy zram-generator.conf /etc/systemd/zram-generator.conf
+copy loader.conf /boot/loader/loader.conf
+copy greetd.toml /etc/greetd/config.toml
+
+copy mkinitcpio.conf /etc/mkinitcpio.conf
+copy linux.preset /etc/mkinitcpio.d/linux.preset
+
+sudo rm -f /boot/EFI/Linux/arch-linux-fallback.efi
+
+for arg in "quiet" "loglevel=3"; do
+    grep -qw "$arg" /etc/kernel/cmdline || sudo sed -i "s/\$/ $arg/" /etc/kernel/cmdline
+done
+
+sudo mkinitcpio -p linux
+
+
+echo "Updating system..."
+sudo pacman -Syu --noconfirm
+
+
+if ! pkg_installed yay; then
+    echo "Installing yay..."
+    sudo pacman -S --needed --noconfirm git base-devel go
+    git clone --depth 1 https://aur.archlinux.org/yay.git
+    cd yay
+    makepkg -si
+    cd ..
+    rm -rf yay
+    link yay ~/.config/yay
+fi
 
 
 echo "Installing required packages..."
-install < packages/main.txt
+install < packages/required.txt
+
+bun install -g @oh-my-pi/pi-coding-agent
 
 
 echo "Enabling required services..."
+sudo systemctl enable --now sshd.service
 sudo systemctl enable greetd.service
 
 
-if [[ $(hostnamectl chassis) =~ "laptop" ]]; then
-    echo "Laptop detected"
-    ./install.laptop.sh
+if ! pkg_installed zsh; then
+    echo "Installing Oh My Zsh..."
+    install zsh
+    bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+
+    git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k"
+    git clone --depth 1 https://github.com/zsh-users/zsh-autosuggestions.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions"
+    git clone --depth 1 https://github.com/zsh-users/zsh-syntax-highlighting.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting"
+
+    touch configs/.zshrc.local
+    link .zshrc ~/.zshrc
+    link .zshrc.local ~/.zshrc.local
+    link .p10k.zsh ~/.p10k.zsh
 fi
 
 
-if prompt "Copy default background"; then
-    cp configs/background ~/.config/background
+if ! pkg_installed neovim; then
+    echo "Installing LazyVim..."
+    install neovim
+    git clone https://github.com/LazyVim/starter ~/.config/nvim
 fi
 
 
-echo "Creating symlinks for dotfiles..."
+echo "Copying required settings..."
+link .gitconfig ~/.gitconfig
+link fastfetch ~/.config/fastfetch
 link kitty ~/.config/kitty
 link alacritty ~/.config/alacritty
 link fcitx5 ~/.config/fcitx5
 link hypr ~/.config/hypr
 link noctalia ~/.config/noctalia
 
-[ ! -d $dotfiles/configs/hypr/hyprland/custom ] && mkdir -p $dotfiles/configs/hypr/hyprland/custom
-[ ! -f $dotfiles/configs/hypr/hyprland/custom/custom.lua ] && touch $dotfiles/configs/hypr/hyprland/custom/custom.lua
-
 dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/terminal "'custom'"
 dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/custom-local-command "'xdg-terminal-exec'"
 dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/custom-remote-command "'xdg-terminal-exec %s'"
 
-sudo cp -f configs/greetd.toml /etc/greetd/config.toml
+[ ! -d $dotfiles/configs/hypr/hyprland/custom ] && mkdir -p $dotfiles/configs/hypr/hyprland/custom
+[ ! -f $dotfiles/configs/hypr/hyprland/custom/custom.lua ] && touch $dotfiles/configs/hypr/hyprland/custom/custom.lua
 
 
-if prompt "Install toy packages"; then
-    echo "Installing toy packages..."
-    install < packages/toys.txt
-fi
+if [[ $(hostnamectl chassis) =~ "laptop" ]]; then
+    echo "Laptop detected"
+    echo "Installing laptop packages..."
+    install < packages/laptop.txt
 
 
-if prompt "Install dev packages"; then
-    ./install.dev.sh
-fi
+    echo "Enabling laptop services..."
+    sudo systemctl enable --now tlp.service
 
 
-if prompt "Install games"; then
-    ./install.games.sh
-fi
-
-
-if prompt "Install Waydroid"; then
-    ./install.waydroid.sh
-fi
-
-
-if prompt "Update firmware"; then
-    fwupdmgr refresh
-    fwupdmgr update
+    echo "Copying laptop settings..."
+    copy logind.conf /etc/systemd/logind.conf
 fi
 
 
 echo "Cleaning up..."
 yay -Ycc --noconfirm
 yay -Scc --noconfirm
-
-
-if prompt "Reboot now"; then
-    reboot
-fi
