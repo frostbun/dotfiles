@@ -92,6 +92,7 @@ browser_open_near_click = true
 enabled = ["noctalia/kaomoji", "noctalia/wallhaven"]
 
 [shell]
+app_icon_color = "primary"
 polkit_agent = true
 polkit_colorize_icons = true
 
