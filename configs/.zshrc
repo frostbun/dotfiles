@@ -34,6 +34,7 @@ else
     alias paste='wl-paste'
 fi
 
-export PATH="$HOME/.dotnet/tools:$HOME/.cargo/bin:$HOME/.cache/.bun/bin:$HOME/.local/bin:$PATH"
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$HOME/.dotnet/tools:$HOME/.cargo/bin:$BUN_INSTALL/bin:$HOME/.local/bin:$PATH"
 
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
