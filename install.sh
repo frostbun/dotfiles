@@ -9,15 +9,10 @@ copy makepkg.conf /etc/makepkg.conf
 copy logind.conf /etc/systemd/logind.conf
 copy zram-generator.conf /etc/systemd/zram-generator.conf
 copy loader.conf /boot/loader/loader.conf
-copy mkinitcpio.conf /etc/mkinitcpio.conf
-copy linux.preset /etc/mkinitcpio.d/linux.preset
 
 for arg in "quiet" "loglevel=3"; do
     grep -qw "$arg" /etc/kernel/cmdline || sudo sed -i "s/\$/ $arg/" /etc/kernel/cmdline
 done
-
-sudo rm -f /boot/EFI/Linux/arch-linux-fallback.efi
-sudo mkinitcpio -p linux
 
 
 echo "Updating system..."
