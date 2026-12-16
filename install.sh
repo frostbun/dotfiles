@@ -45,8 +45,9 @@ bun install -g @oh-my-pi/pi-coding-agent
 
 
 echo "Enabling required services..."
-sudo systemctl enable --now sshd.service
+sudo systemctl enable sshd.service
 sudo systemctl enable greetd.service
+sudo systemctl enable fcitx5-lotus-server@$(whoami).service
 
 
 if ! pkg_installed zsh; then
@@ -96,7 +97,7 @@ if [[ $(hostnamectl chassis) =~ "laptop" ]]; then
 
 
     echo "Enabling laptop services..."
-    sudo systemctl enable --now tlp.service
+    sudo systemctl enable tlp.service
 
 
     echo "Copying laptop settings..."
