@@ -45,6 +45,8 @@ bun install -g @oh-my-pi/pi-coding-agent
 echo "Enabling required services..."
 sudo systemctl enable sshd.service
 sudo systemctl enable greetd.service
+sudo systemctl enable tailscaled.service
+sudo systemctl enable rustdesk.service
 sudo systemctl enable fcitx5-lotus-server@$(whoami).service
 
 
