@@ -151,12 +151,6 @@ community_ids = [
 [wallpaper]
 directory = "/home/frostbun/Pictures/Wallpapers"
 
-[wallpaper.default]
-path = "/home/frostbun/.config/background"
-
-[wallpaper.last]
-path = "/home/frostbun/.config/background"
-
 [widget.audio_visualizer]
 centered = false
 color_2 = "secondary"
