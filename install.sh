@@ -6,19 +6,17 @@ source ./common.sh
 echo "Configuring system..."
 copy pacman.conf /etc/pacman.conf
 copy makepkg.conf /etc/makepkg.conf
+copy logind.conf /etc/systemd/logind.conf
 copy zram-generator.conf /etc/systemd/zram-generator.conf
 copy loader.conf /boot/loader/loader.conf
-copy greetd.toml /etc/greetd/config.toml
-
 copy mkinitcpio.conf /etc/mkinitcpio.conf
 copy linux.preset /etc/mkinitcpio.d/linux.preset
-
-sudo rm -f /boot/EFI/Linux/arch-linux-fallback.efi
 
 for arg in "quiet" "loglevel=3"; do
     grep -qw "$arg" /etc/kernel/cmdline || sudo sed -i "s/\$/ $arg/" /etc/kernel/cmdline
 done
 
+sudo rm -f /boot/EFI/Linux/arch-linux-fallback.efi
 sudo mkinitcpio -p linux
 
 
@@ -89,6 +87,8 @@ dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/custom-remote-co
 [ ! -d $dotfiles/configs/hypr/hyprland/custom ] && mkdir -p $dotfiles/configs/hypr/hyprland/custom
 [ ! -f $dotfiles/configs/hypr/hyprland/custom/custom.lua ] && touch $dotfiles/configs/hypr/hyprland/custom/custom.lua
 
+copy greetd.toml /etc/greetd/config.toml
+
 
 if [[ $(hostnamectl chassis) =~ "laptop" ]]; then
     echo "Laptop detected"
@@ -98,10 +98,6 @@ if [[ $(hostnamectl chassis) =~ "laptop" ]]; then
 
     echo "Enabling laptop services..."
     sudo systemctl enable tlp.service
-
-
-    echo "Copying laptop settings..."
-    copy logind.conf /etc/systemd/logind.conf
 fi
 
 
