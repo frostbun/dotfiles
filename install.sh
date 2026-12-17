@@ -37,14 +37,6 @@ install < packages/required.txt
 bun install -g @oh-my-pi/pi-coding-agent
 
 
-echo "Enabling required services..."
-sudo systemctl enable sshd.service
-sudo systemctl enable greetd.service
-sudo systemctl enable tailscaled.service
-sudo systemctl enable rustdesk.service
-sudo systemctl enable fcitx5-lotus-server@$(whoami).service
-
-
 if ! pkg_installed zsh; then
     echo "Installing Oh My Zsh..."
     install zsh
@@ -68,6 +60,15 @@ if ! pkg_installed neovim; then
 fi
 
 
+echo "Enabling required services..."
+sudo systemctl enable systemd-resolved.service
+sudo systemctl enable sshd.service
+sudo systemctl enable greetd.service
+sudo systemctl enable tailscaled.service
+sudo systemctl enable rustdesk.service
+sudo systemctl enable fcitx5-lotus-server@$(whoami).service
+
+
 echo "Copying required settings..."
 link .gitconfig ~/.gitconfig
 link fastfetch ~/.config/fastfetch
@@ -85,6 +86,8 @@ dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/custom-remote-co
 [ ! -f $dotfiles/configs/hypr/hyprland/custom/custom.lua ] && touch $dotfiles/configs/hypr/hyprland/custom/custom.lua
 
 copy greetd.toml /etc/greetd/config.toml
+
+sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 
 
 if [[ $(hostnamectl chassis) =~ "laptop" ]]; then
