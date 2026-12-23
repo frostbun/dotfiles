@@ -62,3 +62,15 @@ uwsm
 xdg-desktop-portal-hyprland
 noctalia
 noctalia-greeter
+git-lfs
+podman
+podman-compose
+podman-docker
+uv
+rustup
+dotnet-sdk
+github-cli
+jdk-openjdk
+android-tools
+android-udev
+scrcpy

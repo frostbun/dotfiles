@@ -15,6 +15,15 @@ for arg in "quiet" "loglevel=3"; do
 done
 
 
+echo "Adding CachyOS Repositories..."
+curl https://mirror.cachyos.org/cachyos-repo.tar.xz -o cachyos-repo.tar.xz
+tar xvf cachyos-repo.tar.xz
+cd cachyos-repo
+sudo ./cachyos-repo.sh
+cd ..
+rm -rf cachyos-repo cachyos-repo.tar.xz
+
+
 echo "Updating system..."
 sudo pacman -Syu --noconfirm
 
@@ -67,6 +76,7 @@ sudo systemctl enable greetd.service
 sudo systemctl enable tailscaled.service
 sudo systemctl enable rustdesk.service
 sudo systemctl enable fcitx5-lotus-server@$(whoami).service
+systemctl --user enable podman-restart.service
 
 
 echo "Copying required settings..."
@@ -88,6 +98,9 @@ dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/custom-remote-co
 copy greetd.toml /etc/greetd/config.toml
 
 sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+
+sudo touch /etc/containers/nodocker
+echo -e "[engine]\ncompose_warning_logs = false" | sudo tee /etc/containers/containers.conf
 
 
 if [[ $(hostnamectl chassis) =~ "laptop" ]]; then
