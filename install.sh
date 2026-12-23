@@ -23,9 +23,10 @@ sudo ./cachyos-repo.sh
 cd ..
 rm -rf cachyos-repo cachyos-repo.tar.xz
 
-
-echo "Updating system..."
-sudo pacman -Syu --noconfirm
+sudo pacman -S --needed --noconfirm linux-cachyos
+sudo pacman -R --noconfirm linux
+copy linux-cachyos.preset /etc/mkinitcpio.d/linux-cachyos.preset
+sudo mkinitcpio -P
 
 
 if ! pkg_installed yay; then
