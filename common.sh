@@ -12,11 +12,6 @@ install() {
 }
 
 
-pkg_installed() {
-    pacman -Q "$1" &>/dev/null
-}
-
-
 link() {
     rm -rf $2
     ln -s $dotfiles/configs/$1 $2

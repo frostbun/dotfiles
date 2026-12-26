@@ -29,48 +29,42 @@ copy linux-cachyos.preset /etc/mkinitcpio.d/linux-cachyos.preset
 sudo mkinitcpio -P
 
 
-if ! pkg_installed yay; then
-    echo "Installing yay..."
-    sudo pacman -S --needed --noconfirm git base-devel go
-    git clone --depth 1 https://aur.archlinux.org/yay.git
-    cd yay
-    makepkg -si
-    cd ..
-    rm -rf yay
-    link yay ~/.config/yay
-fi
+echo "Installing yay..."
+sudo pacman -S --needed --noconfirm git base-devel go
+git clone --depth 1 https://aur.archlinux.org/yay.git
+cd yay
+makepkg -si
+cd ..
+rm -rf yay
+link yay ~/.config/yay
 
 
-echo "Installing required packages..."
+echo "Installing packages..."
 install < packages/required.txt
 
-bun install -g @oh-my-pi/pi-coding-agent
+BUN_INSTALL="$HOME/.bun" bun install -g @oh-my-pi/pi-coding-agent
 
 
-if ! pkg_installed zsh; then
-    echo "Installing Oh My Zsh..."
-    install zsh
-    bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+echo "Installing Oh My Zsh..."
+install zsh
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 
-    git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k"
-    git clone --depth 1 https://github.com/zsh-users/zsh-autosuggestions.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions"
-    git clone --depth 1 https://github.com/zsh-users/zsh-syntax-highlighting.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting"
+git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k"
+git clone --depth 1 https://github.com/zsh-users/zsh-autosuggestions.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions"
+git clone --depth 1 https://github.com/zsh-users/zsh-syntax-highlighting.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting"
 
-    touch configs/.zshrc.local
-    link .zshrc ~/.zshrc
-    link .zshrc.local ~/.zshrc.local
-    link .p10k.zsh ~/.p10k.zsh
-fi
+touch configs/.zshrc.local
+link .zshrc ~/.zshrc
+link .zshrc.local ~/.zshrc.local
+link .p10k.zsh ~/.p10k.zsh
 
 
-if ! pkg_installed neovim; then
-    echo "Installing LazyVim..."
-    install neovim
-    git clone https://github.com/LazyVim/starter ~/.config/nvim
-fi
+echo "Installing LazyVim..."
+install neovim
+git clone https://github.com/LazyVim/starter ~/.config/nvim
 
 
-echo "Enabling required services..."
+echo "Enabling services..."
 sudo systemctl enable systemd-resolved.service
 sudo systemctl enable sshd.service
 sudo systemctl enable greetd.service
@@ -80,7 +74,7 @@ sudo systemctl enable fcitx5-lotus-server@$(whoami).service
 systemctl --user enable podman-restart.service
 
 
-echo "Copying required settings..."
+echo "Copying settings..."
 link .gitconfig ~/.gitconfig
 link fastfetch ~/.config/fastfetch
 link kitty ~/.config/kitty
@@ -93,8 +87,8 @@ dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/terminal "'custo
 dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/custom-local-command "'xdg-terminal-exec'"
 dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/custom-remote-command "'xdg-terminal-exec %s'"
 
-[ ! -d $dotfiles/configs/hypr/hyprland/custom ] && mkdir -p $dotfiles/configs/hypr/hyprland/custom
-[ ! -f $dotfiles/configs/hypr/hyprland/custom/custom.lua ] && touch $dotfiles/configs/hypr/hyprland/custom/custom.lua
+mkdir -p $dotfiles/configs/hypr/hyprland/custom
+touch $dotfiles/configs/hypr/hyprland/custom/custom.lua
 
 copy greetd.toml /etc/greetd/config.toml
 
