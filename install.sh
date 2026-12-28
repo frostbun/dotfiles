@@ -23,14 +23,14 @@ sudo ./cachyos-repo.sh
 cd ..
 rm -rf cachyos-repo cachyos-repo.tar.xz
 
-sudo pacman -S --needed --noconfirm linux-cachyos
+sudo pacman -Syu --needed --noconfirm linux-cachyos
 sudo pacman -R --noconfirm linux
 copy linux-cachyos.preset /etc/mkinitcpio.d/linux-cachyos.preset
 sudo mkinitcpio -P
 
 
 echo "Installing yay..."
-sudo pacman -S --needed --noconfirm git base-devel go
+sudo pacman -Syu --needed --noconfirm git base-devel go
 git clone --depth 1 https://aur.archlinux.org/yay.git
 cd yay
 makepkg -si
