@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
 
+
 source ./common.sh
+
+link() {
+    rm -rf $2
+    ln -s $dotfiles/configs/$1 $2
+}
+
+copy() {
+    sudo rm -rf $2
+    sudo cp $dotfiles/configs/$1 $2
+}
 
 
 echo "Configuring system..."
