@@ -3,23 +3,13 @@
 
 source ./common.sh
 
-link() {
-    rm -rf $2
-    ln -s $dotfiles/configs/$1 $2
-}
-
-copy() {
-    sudo rm -rf $2
-    sudo cp $dotfiles/configs/$1 $2
-}
-
 
 echo "Configuring system..."
-copy pacman.conf /etc/pacman.conf
-copy makepkg.conf /etc/makepkg.conf
-copy logind.conf /etc/systemd/logind.conf
-copy zram-generator.conf /etc/systemd/zram-generator.conf
-copy loader.conf /boot/loader/loader.conf
+copy-config pacman.conf /etc/pacman.conf
+copy-config makepkg.conf /etc/makepkg.conf
+copy-config logind.conf /etc/systemd/logind.conf
+copy-config zram-generator.conf /etc/systemd/zram-generator.conf
+copy-config loader.conf /boot/loader/loader.conf
 
 for arg in "quiet" "loglevel=3"; do
     grep -qw "$arg" /etc/kernel/cmdline || sudo sed -i "s/\$/ $arg/" /etc/kernel/cmdline
@@ -36,7 +26,7 @@ rm -rf cachyos-repo cachyos-repo.tar.xz
 
 sudo pacman -Syu --needed --noconfirm linux-cachyos
 sudo pacman -Rns --noconfirm linux
-copy linux-cachyos.preset /etc/mkinitcpio.d/linux-cachyos.preset
+copy-config linux-cachyos.preset /etc/mkinitcpio.d/linux-cachyos.preset
 sudo mkinitcpio -P
 
 
@@ -47,7 +37,7 @@ cd yay
 makepkg -si
 cd ..
 rm -rf yay
-link yay ~/.config/yay
+link-config yay ~/.config/yay
 
 
 echo "Installing packages..."
@@ -65,9 +55,9 @@ git clone --depth 1 https://github.com/zsh-users/zsh-autosuggestions.git "${ZSH_
 git clone --depth 1 https://github.com/zsh-users/zsh-syntax-highlighting.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting"
 
 touch configs/.zshrc.local
-link .zshrc ~/.zshrc
-link .zshrc.local ~/.zshrc.local
-link .p10k.zsh ~/.p10k.zsh
+link-config .zshrc ~/.zshrc
+link-config .zshrc.local ~/.zshrc.local
+link-config .p10k.zsh ~/.p10k.zsh
 
 
 echo "Installing LazyVim..."
@@ -86,13 +76,13 @@ systemctl --user enable podman-restart.service
 
 
 echo "Copying settings..."
-link .gitconfig ~/.gitconfig
-link fastfetch ~/.config/fastfetch
-link kitty ~/.config/kitty
-link alacritty ~/.config/alacritty
-link fcitx5 ~/.config/fcitx5
-link hypr ~/.config/hypr
-link noctalia ~/.config/noctalia
+link-config .gitconfig ~/.gitconfig
+link-config fastfetch ~/.config/fastfetch
+link-config kitty ~/.config/kitty
+link-config alacritty ~/.config/alacritty
+link-config fcitx5 ~/.config/fcitx5
+link-config hypr ~/.config/hypr
+link-config noctalia ~/.config/noctalia
 
 dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/terminal "'custom'"
 dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/custom-local-command "'xdg-terminal-exec'"
@@ -101,7 +91,7 @@ dconf write /com/github/stunkymonkey/nautilus-open-any-terminal/custom-remote-co
 mkdir -p $dotfiles/configs/hypr/hyprland/custom
 touch $dotfiles/configs/hypr/hyprland/custom/custom.lua
 
-copy greetd.toml /etc/greetd/config.toml
+copy-config greetd.toml /etc/greetd/config.toml
 
 sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 
