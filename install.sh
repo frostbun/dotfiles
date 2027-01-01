@@ -24,7 +24,7 @@ cd ..
 rm -rf cachyos-repo cachyos-repo.tar.xz
 
 sudo pacman -Syu --needed --noconfirm linux-cachyos
-sudo pacman -R --noconfirm linux
+sudo pacman -Rns --noconfirm linux
 copy linux-cachyos.preset /etc/mkinitcpio.d/linux-cachyos.preset
 sudo mkinitcpio -P
 
